@@ -1,0 +1,154 @@
+{
+  "Vehicles": [
+    {
+      "PutRequest": {
+        "Item": {
+          "vehicleId": {
+            "S": "car-001"
+          },
+          "manufacturer": {
+            "S": "Suzuki"
+          },
+          "model": {
+            "S": "Swift"
+          },
+          "category": {
+            "S": "Family"
+          },
+          "branch": {
+            "S": "Tel Aviv"
+          },
+          "pricePerDay": {
+            "N": "180"
+          },
+          "imageKey": {
+            "S": "vehicles/suzuki-swift.jpg"
+          },
+          "status": {
+            "S": "active"
+          }
+        }
+      }
+    },
+    {
+      "PutRequest": {
+        "Item": {
+          "vehicleId": {
+            "S": "car-002"
+          },
+          "manufacturer": {
+            "S": "Toyota"
+          },
+          "model": {
+            "S": "Corolla"
+          },
+          "category": {
+            "S": "Family"
+          },
+          "branch": {
+            "S": "Jerusalem"
+          },
+          "pricePerDay": {
+            "N": "220"
+          },
+          "imageKey": {
+            "S": "vehicles/toyota-corolla.jpg"
+          },
+          "status": {
+            "S": "active"
+          }
+        }
+      }
+    },
+    {
+      "PutRequest": {
+        "Item": {
+          "vehicleId": {
+            "S": "car-003"
+          },
+          "manufacturer": {
+            "S": "Hyundai"
+          },
+          "model": {
+            "S": "Tucson"
+          },
+          "category": {
+            "S": "SUV"
+          },
+          "branch": {
+            "S": "Haifa"
+          },
+          "pricePerDay": {
+            "N": "330"
+          },
+          "imageKey": {
+            "S": "vehicles/hyundai-tucson.jpg"
+          },
+          "status": {
+            "S": "active"
+          }
+        }
+      }
+    },
+    {
+      "PutRequest": {
+        "Item": {
+          "vehicleId": {
+            "S": "car-004"
+          },
+          "manufacturer": {
+            "S": "Kia"
+          },
+          "model": {
+            "S": "Picanto"
+          },
+          "category": {
+            "S": "Mini"
+          },
+          "branch": {
+            "S": "Tel Aviv"
+          },
+          "pricePerDay": {
+            "N": "150"
+          },
+          "imageKey": {
+            "S": "vehicles/kia-picanto.jpg"
+          },
+          "status": {
+            "S": "active"
+          }
+        }
+      }
+    },
+    {
+      "PutRequest": {
+        "Item": {
+          "vehicleId": {
+            "S": "car-005"
+          },
+          "manufacturer": {
+            "S": "Mazda"
+          },
+          "model": {
+            "S": "3"
+          },
+          "category": {
+            "S": "Executive"
+          },
+          "branch": {
+            "S": "Beer Sheva"
+          },
+          "pricePerDay": {
+            "N": "260"
+          },
+          "imageKey": {
+            "S": "vehicles/mazda-3.jpg"
+          },
+          "status": {
+            "S": "active"
+          }
+        }
+      }
+    }
+  ]
+}

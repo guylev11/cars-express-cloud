@@ -1,0 +1,21 @@
+{
+  "rental": {
+    "rentalId": "rent-test-001",
+    "vehicleId": "car-001",
+    "customerName": "גיא לב",
+    "customerEmail": "guy.lev@methoda.com",
+    "startDate": "2026-07-10",
+    "endDate": "2026-07-13",
+    "status": "confirmed",
+    "createdAt": "2026-06-30T12:00:00Z"
+  },
+  "vehicle": {
+    "vehicleId": "car-001",
+    "manufacturer": "Suzuki",
+    "model": "Swift",
+    "category": "Family",
+    "branch": "Tel Aviv",
+    "pricePerDay": 180,
+    "status": "active"
+  }
+}

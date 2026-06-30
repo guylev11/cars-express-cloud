@@ -1,0 +1,123 @@
+{
+  "widgets": [
+    {
+      "type": "metric",
+      "x": 0,
+      "y": 0,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "title": "Lambda – קריאות (Invocations)",
+        "metrics": [
+          ["AWS/Lambda", "Invocations", "FunctionName", "CarsExpressGetVehicles", {"label": "GetVehicles"}],
+          ["AWS/Lambda", "Invocations", "FunctionName", "CarsExpressCreateRental", {"label": "CreateRental"}],
+          ["AWS/Lambda", "Invocations", "FunctionName", "CarsExpressGetDashboardStats", {"label": "GetDashboard"}]
+        ],
+        "view": "timeSeries",
+        "stacked": false,
+        "period": 300,
+        "stat": "Sum",
+        "region": "us-east-1"
+      }
+    },
+    {
+      "type": "metric",
+      "x": 12,
+      "y": 0,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "title": "Lambda – שגיאות (Errors)",
+        "metrics": [
+          ["AWS/Lambda", "Errors", "FunctionName", "CarsExpressGetVehicles", {"label": "GetVehicles", "color": "#d62728"}],
+          ["AWS/Lambda", "Errors", "FunctionName", "CarsExpressCreateRental", {"label": "CreateRental", "color": "#ff7f0e"}],
+          ["AWS/Lambda", "Errors", "FunctionName", "CarsExpressGetDashboardStats", {"label": "GetDashboard", "color": "#e377c2"}]
+        ],
+        "view": "timeSeries",
+        "stacked": false,
+        "period": 300,
+        "stat": "Sum",
+        "region": "us-east-1"
+      }
+    },
+    {
+      "type": "metric",
+      "x": 0,
+      "y": 6,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "title": "Lambda – זמן ריצה ממוצע (Duration ms)",
+        "metrics": [
+          ["AWS/Lambda", "Duration", "FunctionName", "CarsExpressGetVehicles", {"label": "GetVehicles", "stat": "Average"}],
+          ["AWS/Lambda", "Duration", "FunctionName", "CarsExpressCreateRental", {"label": "CreateRental", "stat": "Average"}],
+          ["AWS/Lambda", "Duration", "FunctionName", "CarsExpressGetDashboardStats", {"label": "GetDashboard", "stat": "Average"}]
+        ],
+        "view": "timeSeries",
+        "stacked": false,
+        "period": 300,
+        "stat": "Average",
+        "region": "us-east-1"
+      }
+    },
+    {
+      "type": "metric",
+      "x": 12,
+      "y": 6,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "title": "API Gateway – בקשות (Count)",
+        "metrics": [
+          ["AWS/ApiGateway", "Count", "ApiName", "CarsExpressAPI", {"label": "סה\"כ בקשות", "stat": "Sum"}],
+          ["AWS/ApiGateway", "5XXError", "ApiName", "CarsExpressAPI", {"label": "שגיאות 5XX", "stat": "Sum", "color": "#d62728"}],
+          ["AWS/ApiGateway", "4XXError", "ApiName", "CarsExpressAPI", {"label": "שגיאות 4XX", "stat": "Sum", "color": "#ff7f0e"}]
+        ],
+        "view": "timeSeries",
+        "stacked": false,
+        "period": 300,
+        "stat": "Sum",
+        "region": "us-east-1"
+      }
+    },
+    {
+      "type": "metric",
+      "x": 0,
+      "y": 12,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "title": "DynamoDB – קריאות/כתיבות",
+        "metrics": [
+          ["AWS/DynamoDB", "ConsumedReadCapacityUnits", "TableName", "Vehicles", {"label": "Vehicles Reads"}],
+          ["AWS/DynamoDB", "ConsumedReadCapacityUnits", "TableName", "Rentals", {"label": "Rentals Reads"}],
+          ["AWS/DynamoDB", "ConsumedWriteCapacityUnits", "TableName", "Rentals", {"label": "Rentals Writes", "color": "#2ca02c"}]
+        ],
+        "view": "timeSeries",
+        "stacked": false,
+        "period": 300,
+        "stat": "Sum",
+        "region": "us-east-1"
+      }
+    },
+    {
+      "type": "metric",
+      "x": 12,
+      "y": 12,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "title": "SES – מיילים שנשלחו",
+        "metrics": [
+          ["AWS/SES", "Send", {"label": "מיילים שנשלחו", "stat": "Sum"}],
+          ["AWS/SES", "Bounce", {"label": "Bounces", "stat": "Sum", "color": "#d62728"}]
+        ],
+        "view": "timeSeries",
+        "stacked": false,
+        "period": 300,
+        "stat": "Sum",
+        "region": "us-east-1"
+      }
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+[
+  {
+    "vehicleId": "car-001",
+    "manufacturer": "Suzuki",
+    "model": "Swift",
+    "category": "Family",
+    "branch": "Tel Aviv",
+    "pricePerDay": 180,
+    "imageKey": "vehicles/suzuki-swift.jpg",
+    "status": "active"
+  },
+  {
+    "vehicleId": "car-002",
+    "manufacturer": "Toyota",
+    "model": "Corolla",
+    "category": "Family",
+    "branch": "Jerusalem",
+    "pricePerDay": 220,
+    "imageKey": "vehicles/toyota-corolla.jpg",
+    "status": "active"
+  },
+  {
+    "vehicleId": "car-003",
+    "manufacturer": "Hyundai",
+    "model": "Tucson",
+    "category": "SUV",
+    "branch": "Haifa",
+    "pricePerDay": 330,
+    "imageKey": "vehicles/hyundai-tucson.jpg",
+    "status": "active"
+  },
+  {
+    "vehicleId": "car-004",
+    "manufacturer": "Kia",
+    "model": "Picanto",
+    "category": "Mini",
+    "branch": "Tel Aviv",
+    "pricePerDay": 150,
+    "imageKey": "vehicles/kia-picanto.jpg",
+    "status": "active"
+  },
+  {
+    "vehicleId": "car-005",
+    "manufacturer": "Mazda",
+    "model": "3",
+    "category": "Executive",
+    "branch": "Beer Sheva",
+    "pricePerDay": 260,
+    "imageKey": "vehicles/mazda-3.jpg",
+    "status": "active"
+  }
+]

@@ -1,0 +1,34 @@
+{
+  "Rentals": [
+    {
+      "PutRequest": {
+        "Item": {
+          "rentalId": {
+            "S": "rent-001"
+          },
+          "vehicleId": {
+            "S": "car-001"
+          },
+          "customerName": {
+            "S": "Demo User"
+          },
+          "customerEmail": {
+            "S": "demo@example.com"
+          },
+          "startDate": {
+            "S": "2026-07-01"
+          },
+          "endDate": {
+            "S": "2026-07-03"
+          },
+          "status": {
+            "S": "confirmed"
+          },
+          "createdAt": {
+            "S": "2026-06-29T10:00:00Z"
+          }
+        }
+      }
+    }
+  ]
+}

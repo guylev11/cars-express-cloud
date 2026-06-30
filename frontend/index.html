@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CarsExpress | השכרת רכבים</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a href="#home" class="brand" aria-label="CarsExpress home">
+        <span class="brand-mark">CE</span>
+        <span>
+          <strong>CarsExpress</strong>
+          <small>Cloud Rental</small>
+        </span>
+      </a>
+      <nav class="main-nav" aria-label="ניווט ראשי">
+        <a href="#catalog">קטלוג רכבים</a>
+        <a href="#booking">הזמנה</a>
+        <a href="#dashboard">דשבורד מנהל</a>
+      </nav>
+      <a href="#catalog" class="nav-cta">מצא רכב</a>
+    </header>
+
+    <main id="home">
+      <section class="hero-section">
+        <div class="hero-copy">
+          <span class="eyebrow">מערכת השכרת רכבים בענן AWS</span>
+          <h1>בחרו רכב, בצעו הזמנה וקבלו אישור בזמן אמת.</h1>
+          <p>
+            CarsExpress Cloud מחברת בין ממשק משתמש, API Gateway, Lambda ו-DynamoDB
+            כדי לנהל קטלוג רכבים והזמנות בצורה פשוטה, מהירה וברורה.
+          </p>
+          <div class="hero-actions">
+            <a href="#catalog" class="primary-link">התחל הזמנה</a>
+            <a href="#dashboard" class="secondary-link">צפה בדשבורד</a>
+          </div>
+          <div class="trust-row">
+            <div><strong>3</strong><span>רכבי דמו</span></div>
+            <div><strong>AWS</strong><span>Backend פעיל</span></div>
+            <div><strong>Live</strong><span>שמירה ל-DynamoDB</span></div>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-label="תצוגת רכב">
+          <div class="glass-card status-card">
+            <span class="pulse"></span>
+            <span id="apiStatus">בודק חיבור API...</span>
+          </div>
+          <div class="car-stage">
+            <div class="circle one"></div>
+            <div class="circle two"></div>
+            <svg class="hero-car" viewBox="0 0 720 320" role="img" aria-label="רכב מודרני">
+              <defs>
+                <linearGradient id="carBody" x1="0%" x2="100%" y1="0%" y2="100%">
+                  <stop offset="0%" stop-color="#ff8a00"/>
+                  <stop offset="55%" stop-color="#ff5a1f"/>
+                  <stop offset="100%" stop-color="#111827"/>
+                </linearGradient>
+                <linearGradient id="glass" x1="0%" x2="100%">
+                  <stop offset="0%" stop-color="#dff6ff"/>
+                  <stop offset="100%" stop-color="#7dd3fc"/>
+                </linearGradient>
+              </defs>
+              <path d="M104 208c10-50 48-88 98-100l95-22c60-14 124-7 179 20l63 31c35 17 63 45 79 80l10 21H84l20-30z" fill="url(#carBody)"/>
+              <path d="M230 112h111c45 0 88 16 121 45l23 20H178l21-34c7-12 18-22 31-31z" fill="url(#glass)" opacity=".9"/>
+              <path d="M345 112v65" stroke="#172033" stroke-width="8" opacity=".3"/>
+              <path d="M112 219h510c20 0 37 16 37 37v2H76v-2c0-20 16-37 36-37z" fill="#111827"/>
+              <circle cx="210" cy="258" r="49" fill="#111827"/>
+              <circle cx="210" cy="258" r="24" fill="#f8fafc"/>
+              <circle cx="535" cy="258" r="49" fill="#111827"/>
+              <circle cx="535" cy="258" r="24" fill="#f8fafc"/>
+              <path d="M585 185h46c13 0 24 11 24 24v9h-54l-16-33z" fill="#fff7ed" opacity=".9"/>
+            </svg>
+          </div>
+          <div class="floating-card">
+            <span>הזמנה אחרונה</span>
+            <strong id="heroRentalState">ממתין להזמנה</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="quick-search" aria-label="חיפוש מהיר">
+        <div class="field-pill">
+          <span>קטגוריה</span>
+          <select id="categoryFilter">
+            <option value="">הכל</option>
+            <option value="Family">Family</option>
+            <option value="SUV">SUV</option>
+            <option value="Mini">Mini</option>
+            <option value="Executive">Executive</option>
+          </select>
+        </div>
+        <div class="field-pill">
+          <span>סניף איסוף</span>
+          <input id="branchFilter" placeholder="Tel Aviv" />
+        </div>
+        <div class="field-pill">
+          <span>מחיר מקסימלי ליום</span>
+          <input id="maxPriceFilter" type="number" min="0" placeholder="250" />
+        </div>
+        <button id="applyFilters" class="search-button">סנן רכבים</button>
+      </section>
+
+      <section id="catalog" class="content-section catalog-section">
+        <div class="section-heading">
+          <div>
+            <span class="section-kicker">Available Cars</span>
+            <h2>קטלוג רכבים</h2>
+            <p>בחירת רכב מתוך הנתונים החיים שנשלפים מ-DynamoDB דרך API Gateway.</p>
+          </div>
+          <button id="refreshVehicles" class="ghost-button">רענון קטלוג</button>
+        </div>
+        <div id="vehiclesGrid" class="vehicles-grid"></div>
+      </section>
+
+      <section id="booking" class="content-section booking-layout">
+        <div class="booking-card">
+          <span class="section-kicker">Reservation</span>
+          <h2>יצירת הזמנה</h2>
+          <p>בחר רכב מהקטלוג או הזן מזהה רכב ידנית. ההזמנה נשמרת בפועל בטבלת Rentals.</p>
+          <form id="rentalForm" class="booking-form">
+            <label>
+              <span>מזהה רכב</span>
+              <input id="vehicleId" required placeholder="car-002" />
+            </label>
+            <label>
+              <span>שם לקוח</span>
+              <input id="customerName" required placeholder="Demo User" />
+            </label>
+            <label>
+              <span>אימייל</span>
+              <input id="customerEmail" required type="email" placeholder="demo@example.com" />
+            </label>
+            <label>
+              <span>תאריך התחלה</span>
+              <input id="startDate" required type="date" />
+            </label>
+            <label>
+              <span>תאריך סיום</span>
+              <input id="endDate" required type="date" />
+            </label>
+            <button type="submit" class="wide-button">בצע הזמנה</button>
+          </form>
+          <div id="rentalResult" class="result-box"></div>
+        </div>
+
+        <aside class="summary-panel">
+          <span class="section-kicker">Flow</span>
+          <h3>מה קורה מאחורי הקלעים?</h3>
+          <ol>
+            <li>המשתמש ממלא פרטי הזמנה.</li>
+            <li>הבקשה נשלחת ל-API Gateway.</li>
+            <li>Lambda בודקת זמינות ושדות חובה.</li>
+            <li>הזמנה תקינה נשמרת ב-DynamoDB.</li>
+          </ol>
+        </aside>
+      </section>
+
+      <section id="dashboard" class="content-section dashboard-section">
+        <div class="section-heading">
+          <div>
+            <span class="section-kicker">Management</span>
+            <h2>דשבורד מנהל</h2>
+            <p>נתוני סיכום בזמן אמת מתוך ההזמנות והרכבים בפרויקט.</p>
+          </div>
+          <button id="refreshDashboard" class="ghost-button">רענון דשבורד</button>
+        </div>
+        <div id="dashboardCards" class="dashboard-grid"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>CarsExpress Cloud</span>
+      <span>Demo project for AWS Cloud Systems course</span>
+    </footer>
+  </div>
+
+  <script src="./config.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
