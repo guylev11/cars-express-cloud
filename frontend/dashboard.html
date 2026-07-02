@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CarsExpress | דשבורד מנהל</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css?v=3" />
+</head>
+<body>
+
+  <!-- ── Navbar ── -->
+  <header class="navbar solid" id="navbar">
+    <div class="nav-inner">
+      <a href="./index.html" class="nav-brand">
+        <div class="brand-icon">
+          <svg viewBox="0 0 40 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M2 20c2-9 8-16 18-18l4-1c8-1.5 14 1 18 7" stroke="#f97316" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+            <path d="M1 23h38" stroke="#f97316" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="10" cy="26" r="3.5" fill="#f97316"/>
+            <circle cx="30" cy="26" r="3.5" fill="#f97316"/>
+          </svg>
+        </div>
+        <div>
+          <strong class="brand-name">CarsExpress</strong>
+          <small class="brand-sub">Cloud Rental</small>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="ניווט ראשי">
+        <a href="./index.html#catalog" class="nav-link">קטלוג</a>
+        <a href="./index.html#booking" class="nav-link">הזמנה</a>
+        <a href="./dashboard.html" class="nav-link">דשבורד</a>
+      </nav>
+
+      <div class="nav-right">
+        <div class="status-pill">
+          <span class="status-dot" id="statusDot"></span>
+          <span id="apiStatus" class="status-text">מתחבר...</span>
+        </div>
+        <a href="./index.html#catalog" class="nav-cta">מצא רכב</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ── Dashboard ── -->
+    <section id="dashboard" class="page-section" style="padding-top:140px">
+      <div class="section-wrap">
+        <div class="sec-head">
+          <div>
+            <div class="sec-label">Management</div>
+            <h2 class="sec-title">דשבורד מנהל</h2>
+            <p class="sec-desc">נתוני סיכום בזמן אמת מ-DynamoDB</p>
+          </div>
+          <button id="refreshDashboard" class="btn-outline">
+            <svg viewBox="0 0 20 20" fill="currentColor" width="15"><path fill-rule="evenodd" d="M4 2a1 1 0 011 1v2.101a7.002 7.002 0 0111.601 2.566 1 1 0 11-1.885.666A5.002 5.002 0 005.999 7H9a1 1 0 010 2H4a1 1 0 01-1-1V3a1 1 0 011-1zm.008 9.057a1 1 0 011.276.61A5.002 5.002 0 0014.001 13H11a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0v-2.101a7.002 7.002 0 01-11.601-2.566 1 1 0 01.61-1.276z" clip-rule="evenodd"/></svg>
+            רענון
+          </button>
+        </div>
+        <div id="dashboardCards" class="dashboard-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ── Footer ── -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <strong>CarsExpress Cloud</strong>
+        <span>פרויקט גמר — קורס ניהול מערכות ענן AWS</span>
+      </div>
+      <div class="footer-stack">
+        <span>Lambda</span>
+        <span>API Gateway</span>
+        <span>DynamoDB</span>
+        <span>S3</span>
+        <span>SES</span>
+        <span>CloudWatch</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./config.js?v=4"></script>
+  <script src="./dashboard.js?v=1"></script>
+</body>
+</html>

@@ -1,3 +1,5 @@
+/* ── CarsExpress Cloud — app.js ── */
+
 const API_BASE_URL = (window.CARS_EXPRESS_API_BASE_URL || "").replace(/\/$/, "");
 
 const state = {
@@ -7,30 +9,40 @@ const state = {
 };
 
 const els = {
-  apiStatus: document.getElementById("apiStatus"),
-  heroRentalState: document.getElementById("heroRentalState"),
-  vehiclesGrid: document.getElementById("vehiclesGrid"),
-  refreshVehicles: document.getElementById("refreshVehicles"),
-  applyFilters: document.getElementById("applyFilters"),
-  categoryFilter: document.getElementById("categoryFilter"),
-  branchFilter: document.getElementById("branchFilter"),
-  maxPriceFilter: document.getElementById("maxPriceFilter"),
-  rentalForm: document.getElementById("rentalForm"),
-  rentalResult: document.getElementById("rentalResult"),
-  dashboardCards: document.getElementById("dashboardCards"),
-  refreshDashboard: document.getElementById("refreshDashboard"),
+  apiStatus:        document.getElementById("apiStatus"),
+  statusDot:        document.getElementById("statusDot"),
+  heroRentalState:  document.getElementById("heroRentalState"),
+  vehiclesGrid:     document.getElementById("vehiclesGrid"),
+  refreshVehicles:  document.getElementById("refreshVehicles"),
+  applyFilters:     document.getElementById("applyFilters"),
+  categoryFilter:   document.getElementById("categoryFilter"),
+  branchFilter:     document.getElementById("branchFilter"),
+  maxPriceFilter:   document.getElementById("maxPriceFilter"),
+  rentalForm:       document.getElementById("rentalForm"),
+  rentalResult:     document.getElementById("rentalResult"),
 };
 
-function endpoint(path) {
-  return `${API_BASE_URL}${path}`;
-}
+/* ── Navbar scroll effect ── */
+window.addEventListener("scroll", () => {
+  document.getElementById("navbar")
+    .classList.toggle("solid", window.scrollY > 40);
+}, { passive: true });
 
-function setStatus(message) {
-  els.apiStatus.textContent = message;
+/* ── Status helpers ── */
+function setStatus(message, state = "") {
+  if (els.apiStatus)  els.apiStatus.textContent = message;
+  if (els.statusDot) {
+    els.statusDot.className = "status-dot" + (state ? " " + state : "");
+  }
 }
 
 function setRentalState(message) {
   if (els.heroRentalState) els.heroRentalState.textContent = message;
+}
+
+/* ── HTTP helpers ── */
+function endpoint(path) {
+  return `${API_BASE_URL}${path}`;
 }
 
 async function fetchJson(path, options = {}) {
@@ -57,123 +69,134 @@ async function loadMockVehicles() {
   return res.json();
 }
 
+/* ── Filters ── */
 function buildQuery() {
   const params = new URLSearchParams();
-  if (els.categoryFilter.value) params.set("category", els.categoryFilter.value);
-  if (els.branchFilter.value.trim()) params.set("branch", els.branchFilter.value.trim());
-  if (els.maxPriceFilter.value.trim()) params.set("maxPrice", els.maxPriceFilter.value.trim());
+  if (els.categoryFilter.value)         params.set("category", els.categoryFilter.value);
+  if (els.branchFilter.value.trim())    params.set("branch",   els.branchFilter.value.trim());
+  if (els.maxPriceFilter.value.trim())  params.set("maxPrice", els.maxPriceFilter.value.trim());
   const query = params.toString();
   return query ? `?${query}` : "";
 }
 
-async function loadVehicles() {
-  try {
-    setStatus("טוען רכבים מהענן...");
-    const query = buildQuery();
-    let vehicles;
-    if (API_BASE_URL) {
-      vehicles = await fetchJson(`/vehicles${query}`);
-      state.usingMock = false;
-      setStatus("מחובר ל-API Gateway");
-    } else {
-      vehicles = await loadMockVehicles();
-      state.usingMock = true;
-      setStatus("מצב דמו מקומי — יש להגדיר API Gateway ב-config.js");
-      vehicles = applyMockFilters(vehicles);
-    }
-    state.vehicles = vehicles;
-    renderVehicles(vehicles);
-  } catch (err) {
-    console.error(err);
-    setStatus("שגיאה בטעינת רכבים");
-    els.vehiclesGrid.innerHTML = `<div class="result-box error">${err.message}</div>`;
-  }
-}
-
 function applyMockFilters(vehicles) {
   const category = els.categoryFilter.value;
-  const branch = els.branchFilter.value.trim().toLowerCase();
+  const branch   = els.branchFilter.value.trim().toLowerCase();
   const maxPrice = Number(els.maxPriceFilter.value || Infinity);
-  return vehicles.filter((vehicle) => {
-    if (category && vehicle.category !== category) return false;
-    if (branch && String(vehicle.branch).toLowerCase() !== branch) return false;
-    if (Number(vehicle.pricePerDay) > maxPrice) return false;
+  return vehicles.filter((v) => {
+    if (category && v.category !== category)                              return false;
+    if (branch   && String(v.branch).toLowerCase() !== branch)           return false;
+    if (Number(v.pricePerDay) > maxPrice)                                 return false;
     return true;
   });
+}
+
+/* ── Car photos by category ── */
+const CATEGORY_PHOTOS = {
+  family:    "https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=800&q=88",
+  suv:       "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=800&q=88",
+  executive: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=800&q=88",
+  mini:      "https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=800&q=88",
+  default:   "https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=800&q=88",
+};
+
+const MODEL_PHOTOS = {
+  "suzuki swift":   "https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=800&q=88",
+  "toyota corolla": "https://images.unsplash.com/photo-1590362891991-f776e747a588?auto=format&fit=crop&w=800&q=88",
+  "hyundai tucson": "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=800&q=88",
+};
+
+function carPhoto(vehicle) {
+  const modelKey = `${vehicle.manufacturer} ${vehicle.model}`.toLowerCase();
+  const catKey = String(vehicle.category || "").toLowerCase();
+  const url = MODEL_PHOTOS[modelKey] || CATEGORY_PHOTOS[catKey] || CATEGORY_PHOTOS.default;
+  return `<img src="${url}" alt="${vehicle.manufacturer} ${vehicle.model}" loading="lazy" />`;
 }
 
 function categoryClass(category = "") {
   return String(category).toLowerCase().replace(/[^a-z0-9_-]/g, "") || "default";
 }
 
-function carSvg(vehicle) {
-  const category = String(vehicle.category || "").toLowerCase();
-  const isSuv = category === "suv";
-  const bodyColor = isSuv ? "#f97316" : "#14b8a6";
-  const accent = isSuv ? "#111827" : "#0f172a";
-  return `
-    <svg viewBox="0 0 360 170" aria-hidden="true">
-      <defs>
-        <linearGradient id="body-${vehicle.vehicleId}" x1="0" x2="1">
-          <stop offset="0" stop-color="${bodyColor}"/>
-          <stop offset="1" stop-color="${accent}"/>
-        </linearGradient>
-      </defs>
-      <path d="M43 103c8-29 32-50 62-56l43-9c44-10 91-5 132 15l24 12c22 11 39 30 48 54l4 11H29l14-27z" fill="url(#body-${vehicle.vehicleId})"/>
-      <path d="M118 55h78c34 0 66 12 91 34l18 16H86l18-33c4-7 9-12 14-17z" fill="#dff6ff" opacity=".92"/>
-      <path d="M196 56v49" stroke="#0f172a" stroke-width="5" opacity=".28"/>
-      <path d="M54 119h272c13 0 24 11 24 24v2H29v-2c0-13 11-24 25-24z" fill="#111827"/>
-      <circle cx="104" cy="144" r="27" fill="#111827"/>
-      <circle cx="104" cy="144" r="12" fill="#f8fafc"/>
-      <circle cx="280" cy="144" r="27" fill="#111827"/>
-      <circle cx="280" cy="144" r="12" fill="#f8fafc"/>
-    </svg>
-  `;
+/* ── Vehicles ── */
+async function loadVehicles() {
+  try {
+    setStatus("טוען רכבים מהענן...", "");
+    const query = buildQuery();
+    let vehicles;
+    if (API_BASE_URL) {
+      vehicles = await fetchJson(`/vehicles${query}`);
+      state.usingMock = false;
+      setStatus("מחובר ל-API Gateway", "on");
+    } else {
+      vehicles = await loadMockVehicles();
+      state.usingMock = true;
+      setStatus("מצב דמו — הגדר API ב-config.js", "err");
+      vehicles = applyMockFilters(vehicles);
+    }
+    state.vehicles = vehicles;
+    renderVehicles(vehicles);
+  } catch (err) {
+    console.error(err);
+    setStatus("שגיאה בטעינת רכבים", "err");
+    els.vehiclesGrid.innerHTML = `<div class="empty-state"><p>שגיאה: ${err.message}</p></div>`;
+  }
 }
 
 function renderVehicles(vehicles) {
   if (!vehicles.length) {
-    els.vehiclesGrid.innerHTML = `<div class="result-box">לא נמצאו רכבים בהתאם לסינון.</div>`;
+    els.vehiclesGrid.innerHTML = `<div class="empty-state"><p>לא נמצאו רכבים בהתאם לסינון.</p></div>`;
     return;
   }
-  els.vehiclesGrid.innerHTML = vehicles.map((vehicle) => `
-    <article class="vehicle-card ${categoryClass(vehicle.category)}">
-      <div class="car-illustration">${carSvg(vehicle)}</div>
-      <h3>${vehicle.manufacturer} ${vehicle.model}</h3>
-      <div class="vehicle-meta">
-        <span>מזהה: ${vehicle.vehicleId}</span>
-        <span>${vehicle.category}</span>
-        <span>סניף: ${vehicle.branch}</span>
-        <span>${vehicle.status === "active" ? "זמין" : vehicle.status}</span>
-      </div>
-      <div class="price-row">
-        <div>
-          <small>מחיר ליום</small>
-          <strong>₪${vehicle.pricePerDay}</strong>
+
+  els.vehiclesGrid.innerHTML = vehicles.map((v, i) => {
+    const avail = v.status === "active";
+    return `
+    <article class="vehicle-card ${categoryClass(v.category)}" style="animation-delay:${i * 0.06}s">
+      <div class="card-photo">
+        ${carPhoto(v)}
+        <div class="card-badge">${v.category}</div>
+        <div class="card-avail ${avail ? "yes" : "no"}">
+          <span class="avail-dot"></span>
+          ${avail ? "זמין" : v.status}
         </div>
       </div>
-      <button class="select-car-button" data-vehicle-id="${vehicle.vehicleId}">בחר להזמנה</button>
-    </article>
-  `).join("");
+      <div class="card-body">
+        <h3 class="card-name">${v.manufacturer} ${v.model}</h3>
+        <div class="card-tags">
+          <span>ID: ${v.vehicleId}</span>
+          <span>${v.branch}</span>
+          <span>${v.category}</span>
+        </div>
+        <div class="card-foot">
+          <div>
+            <div class="price-val">₪${v.pricePerDay}</div>
+            <div class="price-unit">ליום</div>
+          </div>
+          <button class="select-car-button" data-vehicle-id="${v.vehicleId}">בחר רכב</button>
+        </div>
+      </div>
+    </article>`;
+  }).join("");
 
-  document.querySelectorAll("[data-vehicle-id]").forEach((button) => {
-    button.addEventListener("click", () => {
-      const selected = state.vehicles.find((vehicle) => vehicle.vehicleId === button.dataset.vehicleId);
+  document.querySelectorAll("[data-vehicle-id]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const selected = state.vehicles.find((v) => v.vehicleId === btn.dataset.vehicleId);
       state.selectedVehicle = selected || null;
-      document.getElementById("vehicleId").value = button.dataset.vehicleId;
-      setRentalState(selected ? `${selected.manufacturer} ${selected.model}` : button.dataset.vehicleId);
+      document.getElementById("vehicleId").value = btn.dataset.vehicleId;
+      setRentalState(selected ? `${selected.manufacturer} ${selected.model}` : btn.dataset.vehicleId);
       document.getElementById("booking").scrollIntoView({ behavior: "smooth" });
     });
   });
 }
 
+/* ── Create Rental ── */
 async function createRental(payload) {
   if (!API_BASE_URL) {
     return {
       rentalId: `demo-${Date.now()}`,
-      status: "confirmed",
-      message: "Demo rental created locally. Connect API Gateway for real DB write.",
-      rental: payload,
+      status:   "confirmed",
+      message:  "Demo rental created locally. Connect API Gateway for real DB write.",
+      rental:   payload,
     };
   }
   return fetchJson("/rentals", {
@@ -184,74 +207,35 @@ async function createRental(payload) {
 
 async function handleRentalSubmit(event) {
   event.preventDefault();
-  els.rentalResult.className = "result-box";
+  els.rentalResult.className = "rental-result";
   els.rentalResult.textContent = "יוצר הזמנה בענן...";
 
   const payload = {
-    vehicleId: document.getElementById("vehicleId").value.trim(),
-    customerName: document.getElementById("customerName").value.trim(),
+    vehicleId:     document.getElementById("vehicleId").value.trim(),
+    customerName:  document.getElementById("customerName").value.trim(),
     customerEmail: document.getElementById("customerEmail").value.trim(),
-    startDate: document.getElementById("startDate").value,
-    endDate: document.getElementById("endDate").value,
+    startDate:     document.getElementById("startDate").value,
+    endDate:       document.getElementById("endDate").value,
   };
 
   try {
     const result = await createRental(payload);
-    els.rentalResult.className = "result-box success";
+    els.rentalResult.className = "rental-result success";
     els.rentalResult.innerHTML = `ההזמנה נוצרה בהצלחה. מספר הזמנה: <strong>${result.rentalId}</strong>`;
     setRentalState(`הזמנה ${result.rentalId}`);
-    await loadDashboard();
   } catch (err) {
     console.error(err);
-    els.rentalResult.className = "result-box error";
+    els.rentalResult.className = "rental-result error";
     els.rentalResult.textContent = err.status === 409
       ? "הרכב אינו זמין בתאריכים שנבחרו. אנא בחר תאריכים אחרים."
       : err.message;
   }
 }
 
-async function loadDashboard() {
-  try {
-    let stats;
-    if (API_BASE_URL) {
-      stats = await fetchJson("/dashboard");
-    } else {
-      const vehicles = state.vehicles.length ? state.vehicles : await loadMockVehicles();
-      stats = {
-        totalVehicles: vehicles.length,
-        activeRentals: 1,
-        availableVehiclesDemo: Math.max(vehicles.length - 1, 0),
-        rentalsByCategory: { Family: 1 },
-        rentalsByBranch: { "Tel Aviv": 1 },
-      };
-    }
-    renderDashboard(stats);
-  } catch (err) {
-    console.error(err);
-    els.dashboardCards.innerHTML = `<div class="result-box error">${err.message}</div>`;
-  }
-}
-
-function renderDashboard(stats) {
-  const categoryText = Object.entries(stats.rentalsByCategory || {})
-    .map(([key, value]) => `${key}: ${value}`)
-    .join(" · ") || "אין נתונים";
-  const branchText = Object.entries(stats.rentalsByBranch || {})
-    .map(([key, value]) => `${key}: ${value}`)
-    .join(" · ") || "אין נתונים";
-
-  els.dashboardCards.innerHTML = `
-    <div class="metric"><span>סה״כ רכבים</span><strong>${stats.totalVehicles ?? 0}</strong></div>
-    <div class="metric"><span>הזמנות פעילות</span><strong>${stats.activeRentals ?? 0}</strong></div>
-    <div class="metric"><span>זמינות דמו</span><strong>${stats.availableVehiclesDemo ?? 0}</strong></div>
-    <div class="metric"><span>לפי קטגוריה</span><strong>${categoryText}</strong></div>
-    <div class="metric"><span>לפי סניף</span><strong>${branchText}</strong></div>
-  `;
-}
-
+/* ── Event listeners ── */
 els.refreshVehicles.addEventListener("click", loadVehicles);
-els.applyFilters.addEventListener("click", loadVehicles);
-els.rentalForm.addEventListener("submit", handleRentalSubmit);
-els.refreshDashboard.addEventListener("click", loadDashboard);
+els.applyFilters.addEventListener("click",    loadVehicles);
+els.rentalForm.addEventListener("submit",     handleRentalSubmit);
 
-loadVehicles().then(loadDashboard);
+/* ── Init ── */
+loadVehicles();

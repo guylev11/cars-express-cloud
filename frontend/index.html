@@ -3,92 +3,111 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>CarsExpress | השכרת רכבים</title>
+  <title>CarsExpress | השכרת רכבים פרמיום</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css?v=3" />
 </head>
 <body>
-  <div class="app-shell">
-    <header class="topbar">
-      <a href="#home" class="brand" aria-label="CarsExpress home">
-        <span class="brand-mark">CE</span>
-        <span>
-          <strong>CarsExpress</strong>
-          <small>Cloud Rental</small>
-        </span>
+
+  <!-- ── Navbar ── -->
+  <header class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#home" class="nav-brand">
+        <div class="brand-icon">
+          <svg viewBox="0 0 40 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M2 20c2-9 8-16 18-18l4-1c8-1.5 14 1 18 7" stroke="#f97316" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+            <path d="M1 23h38" stroke="#f97316" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="10" cy="26" r="3.5" fill="#f97316"/>
+            <circle cx="30" cy="26" r="3.5" fill="#f97316"/>
+          </svg>
+        </div>
+        <div>
+          <strong class="brand-name">CarsExpress</strong>
+          <small class="brand-sub">Cloud Rental</small>
+        </div>
       </a>
-      <nav class="main-nav" aria-label="ניווט ראשי">
-        <a href="#catalog">קטלוג רכבים</a>
-        <a href="#booking">הזמנה</a>
-        <a href="#dashboard">דשבורד מנהל</a>
+
+      <nav class="nav-links" aria-label="ניווט ראשי">
+        <a href="#catalog" class="nav-link">קטלוג</a>
+        <a href="#booking" class="nav-link">הזמנה</a>
+        <a href="./dashboard.html" class="nav-link">דשבורד</a>
       </nav>
-      <a href="#catalog" class="nav-cta">מצא רכב</a>
-    </header>
 
-    <main id="home">
-      <section class="hero-section">
-        <div class="hero-copy">
-          <span class="eyebrow">מערכת השכרת רכבים בענן AWS</span>
-          <h1>בחרו רכב, בצעו הזמנה וקבלו אישור בזמן אמת.</h1>
-          <p>
-            CarsExpress Cloud מחברת בין ממשק משתמש, API Gateway, Lambda ו-DynamoDB
-            כדי לנהל קטלוג רכבים והזמנות בצורה פשוטה, מהירה וברורה.
-          </p>
-          <div class="hero-actions">
-            <a href="#catalog" class="primary-link">התחל הזמנה</a>
-            <a href="#dashboard" class="secondary-link">צפה בדשבורד</a>
-          </div>
-          <div class="trust-row">
-            <div><strong>3</strong><span>רכבי דמו</span></div>
-            <div><strong>AWS</strong><span>Backend פעיל</span></div>
-            <div><strong>Live</strong><span>שמירה ל-DynamoDB</span></div>
-          </div>
+      <div class="nav-right">
+        <div class="status-pill">
+          <span class="status-dot" id="statusDot"></span>
+          <span id="apiStatus" class="status-text">מתחבר...</span>
+        </div>
+        <a href="#catalog" class="nav-cta">מצא רכב</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ── Hero ── -->
+    <section class="hero" id="home">
+      <div class="hero-bg">
+        <img
+          src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1920&q=80"
+          alt="" class="hero-img" />
+        <div class="hero-overlay"></div>
+      </div>
+
+      <div class="hero-body">
+        <div class="hero-tag">
+          <span class="tag-dot"></span>
+          AWS Lambda · API Gateway · DynamoDB
         </div>
 
-        <div class="hero-visual" aria-label="תצוגת רכב">
-          <div class="glass-card status-card">
-            <span class="pulse"></span>
-            <span id="apiStatus">בודק חיבור API...</span>
+        <h1 class="hero-h1">
+          השכרת רכבים<br>
+          <span class="hero-accent">בענן AWS</span>
+        </h1>
+
+        <p class="hero-p">
+          פלטפורמה serverless מלאה. בחר רכב, בצע הזמנה וקבל אישור מיידי
+          — הכל מחובר לענן AWS בזמן אמת.
+        </p>
+
+        <div class="hero-btns">
+          <a href="#catalog" class="btn-orange">
+            התחל הזמנה
+            <svg viewBox="0 0 20 20" fill="currentColor" width="17" style="transform:scaleX(-1)"><path fill-rule="evenodd" d="M12.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+          </a>
+          <a href="./dashboard.html" class="btn-glass">דשבורד מנהל</a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="hstat">
+            <strong>3</strong>
+            <span>רכבים</span>
           </div>
-          <div class="car-stage">
-            <div class="circle one"></div>
-            <div class="circle two"></div>
-            <svg class="hero-car" viewBox="0 0 720 320" role="img" aria-label="רכב מודרני">
-              <defs>
-                <linearGradient id="carBody" x1="0%" x2="100%" y1="0%" y2="100%">
-                  <stop offset="0%" stop-color="#ff8a00"/>
-                  <stop offset="55%" stop-color="#ff5a1f"/>
-                  <stop offset="100%" stop-color="#111827"/>
-                </linearGradient>
-                <linearGradient id="glass" x1="0%" x2="100%">
-                  <stop offset="0%" stop-color="#dff6ff"/>
-                  <stop offset="100%" stop-color="#7dd3fc"/>
-                </linearGradient>
-              </defs>
-              <path d="M104 208c10-50 48-88 98-100l95-22c60-14 124-7 179 20l63 31c35 17 63 45 79 80l10 21H84l20-30z" fill="url(#carBody)"/>
-              <path d="M230 112h111c45 0 88 16 121 45l23 20H178l21-34c7-12 18-22 31-31z" fill="url(#glass)" opacity=".9"/>
-              <path d="M345 112v65" stroke="#172033" stroke-width="8" opacity=".3"/>
-              <path d="M112 219h510c20 0 37 16 37 37v2H76v-2c0-20 16-37 36-37z" fill="#111827"/>
-              <circle cx="210" cy="258" r="49" fill="#111827"/>
-              <circle cx="210" cy="258" r="24" fill="#f8fafc"/>
-              <circle cx="535" cy="258" r="49" fill="#111827"/>
-              <circle cx="535" cy="258" r="24" fill="#f8fafc"/>
-              <path d="M585 185h46c13 0 24 11 24 24v9h-54l-16-33z" fill="#fff7ed" opacity=".9"/>
-            </svg>
+          <div class="hstat-sep"></div>
+          <div class="hstat">
+            <strong>AWS</strong>
+            <span>Backend</span>
           </div>
-          <div class="floating-card">
-            <span>הזמנה אחרונה</span>
-            <strong id="heroRentalState">ממתין להזמנה</strong>
+          <div class="hstat-sep"></div>
+          <div class="hstat">
+            <strong id="heroRentalState">Live</strong>
+            <span>DynamoDB</span>
           </div>
         </div>
-      </section>
+      </div>
 
-      <section class="quick-search" aria-label="חיפוש מהיר">
-        <div class="field-pill">
-          <span>קטגוריה</span>
-          <select id="categoryFilter">
+      <div class="hero-scroll-hint">
+        <div class="scroll-track"><div class="scroll-thumb"></div></div>
+      </div>
+    </section>
+
+    <!-- ── Search Bar ── -->
+    <section class="search-wrap">
+      <div class="search-bar">
+        <div class="sf">
+          <label class="sf-label">קטגוריה</label>
+          <select id="categoryFilter" class="sf-input">
             <option value="">הכל</option>
             <option value="Family">Family</option>
             <option value="SUV">SUV</option>
@@ -96,92 +115,150 @@
             <option value="Executive">Executive</option>
           </select>
         </div>
-        <div class="field-pill">
-          <span>סניף איסוף</span>
-          <input id="branchFilter" placeholder="Tel Aviv" />
+        <div class="sb-sep"></div>
+        <div class="sf">
+          <label class="sf-label">סניף</label>
+          <input id="branchFilter" class="sf-input" placeholder="Tel Aviv" />
         </div>
-        <div class="field-pill">
-          <span>מחיר מקסימלי ליום</span>
-          <input id="maxPriceFilter" type="number" min="0" placeholder="250" />
+        <div class="sb-sep"></div>
+        <div class="sf">
+          <label class="sf-label">מחיר מקסימלי</label>
+          <input id="maxPriceFilter" type="number" min="0" class="sf-input" placeholder="₪500" />
         </div>
-        <button id="applyFilters" class="search-button">סנן רכבים</button>
-      </section>
+        <button id="applyFilters" class="sb-btn">
+          <svg viewBox="0 0 20 20" fill="currentColor" width="15"><path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd"/></svg>
+          סנן רכבים
+        </button>
+      </div>
+    </section>
 
-      <section id="catalog" class="content-section catalog-section">
-        <div class="section-heading">
+    <!-- ── Catalog ── -->
+    <section id="catalog" class="page-section">
+      <div class="section-wrap">
+        <div class="sec-head">
           <div>
-            <span class="section-kicker">Available Cars</span>
-            <h2>קטלוג רכבים</h2>
-            <p>בחירת רכב מתוך הנתונים החיים שנשלפים מ-DynamoDB דרך API Gateway.</p>
+            <div class="sec-label">Available Cars</div>
+            <h2 class="sec-title">קטלוג הרכבים</h2>
+            <p class="sec-desc">נתונים חיים מ-DynamoDB דרך API Gateway</p>
           </div>
-          <button id="refreshVehicles" class="ghost-button">רענון קטלוג</button>
+          <button id="refreshVehicles" class="btn-outline">
+            <svg viewBox="0 0 20 20" fill="currentColor" width="15"><path fill-rule="evenodd" d="M4 2a1 1 0 011 1v2.101a7.002 7.002 0 0111.601 2.566 1 1 0 11-1.885.666A5.002 5.002 0 005.999 7H9a1 1 0 010 2H4a1 1 0 01-1-1V3a1 1 0 011-1zm.008 9.057a1 1 0 011.276.61A5.002 5.002 0 0014.001 13H11a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0v-2.101a7.002 7.002 0 01-11.601-2.566 1 1 0 01.61-1.276z" clip-rule="evenodd"/></svg>
+            רענון
+          </button>
         </div>
         <div id="vehiclesGrid" class="vehicles-grid"></div>
-      </section>
+      </div>
+    </section>
 
-      <section id="booking" class="content-section booking-layout">
-        <div class="booking-card">
-          <span class="section-kicker">Reservation</span>
-          <h2>יצירת הזמנה</h2>
-          <p>בחר רכב מהקטלוג או הזן מזהה רכב ידנית. ההזמנה נשמרת בפועל בטבלת Rentals.</p>
-          <form id="rentalForm" class="booking-form">
-            <label>
-              <span>מזהה רכב</span>
-              <input id="vehicleId" required placeholder="car-002" />
-            </label>
-            <label>
-              <span>שם לקוח</span>
-              <input id="customerName" required placeholder="Demo User" />
-            </label>
-            <label>
-              <span>אימייל</span>
-              <input id="customerEmail" required type="email" placeholder="demo@example.com" />
-            </label>
-            <label>
-              <span>תאריך התחלה</span>
-              <input id="startDate" required type="date" />
-            </label>
-            <label>
-              <span>תאריך סיום</span>
-              <input id="endDate" required type="date" />
-            </label>
-            <button type="submit" class="wide-button">בצע הזמנה</button>
-          </form>
-          <div id="rentalResult" class="result-box"></div>
-        </div>
+    <!-- ── Booking ── -->
+    <section id="booking" class="page-section booking-section">
+      <div class="section-wrap">
+        <div class="booking-grid">
 
-        <aside class="summary-panel">
-          <span class="section-kicker">Flow</span>
-          <h3>מה קורה מאחורי הקלעים?</h3>
-          <ol>
-            <li>המשתמש ממלא פרטי הזמנה.</li>
-            <li>הבקשה נשלחת ל-API Gateway.</li>
-            <li>Lambda בודקת זמינות ושדות חובה.</li>
-            <li>הזמנה תקינה נשמרת ב-DynamoDB.</li>
-          </ol>
-        </aside>
-      </section>
+          <div class="booking-form-card">
+            <div class="sec-label">Reservation</div>
+            <h2 class="sec-title">יצירת הזמנה</h2>
+            <p class="sec-desc">ההזמנה נשמרת ישירות ב-DynamoDB</p>
 
-      <section id="dashboard" class="content-section dashboard-section">
-        <div class="section-heading">
-          <div>
-            <span class="section-kicker">Management</span>
-            <h2>דשבורד מנהל</h2>
-            <p>נתוני סיכום בזמן אמת מתוך ההזמנות והרכבים בפרויקט.</p>
+            <form id="rentalForm" class="rform" novalidate>
+              <div class="ff">
+                <label class="ff-label" for="vehicleId">מזהה רכב</label>
+                <input id="vehicleId" class="ff-input" required placeholder="car-001" autocomplete="off" />
+              </div>
+              <div class="ff">
+                <label class="ff-label" for="customerName">שם מלא</label>
+                <input id="customerName" class="ff-input" required placeholder="ישראל ישראלי" />
+              </div>
+              <div class="ff">
+                <label class="ff-label" for="customerEmail">אימייל</label>
+                <input id="customerEmail" class="ff-input" required type="email" placeholder="you@example.com" />
+              </div>
+              <div class="ff-row">
+                <div class="ff">
+                  <label class="ff-label" for="startDate">תאריך איסוף</label>
+                  <input id="startDate" class="ff-input" required type="date" />
+                </div>
+                <div class="ff">
+                  <label class="ff-label" for="endDate">תאריך החזרה</label>
+                  <input id="endDate" class="ff-input" required type="date" />
+                </div>
+              </div>
+              <button type="submit" class="btn-submit">
+                <svg viewBox="0 0 20 20" fill="currentColor" width="18"><path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"/></svg>
+                אשר הזמנה
+              </button>
+            </form>
+
+            <div id="rentalResult" class="rental-result"></div>
           </div>
-          <button id="refreshDashboard" class="ghost-button">רענון דשבורד</button>
+
+          <div class="flow-card">
+            <div class="sec-label">How it works</div>
+            <h3 class="flow-title">מה קורה מאחורי הקלעים?</h3>
+            <div class="flow-steps">
+              <div class="fstep">
+                <div class="fstep-num">01</div>
+                <div class="fstep-body">
+                  <strong>בחירת רכב</strong>
+                  <p>בוחרים מקטלוג הרכבים הזמינים</p>
+                </div>
+              </div>
+              <div class="fstep">
+                <div class="fstep-num">02</div>
+                <div class="fstep-body">
+                  <strong>API Gateway</strong>
+                  <p>הבקשה עוברת דרך HTTPS</p>
+                </div>
+              </div>
+              <div class="fstep">
+                <div class="fstep-num">03</div>
+                <div class="fstep-body">
+                  <strong>Lambda Validation</strong>
+                  <p>בדיקת זמינות ותקינות נתונים</p>
+                </div>
+              </div>
+              <div class="fstep">
+                <div class="fstep-num">04</div>
+                <div class="fstep-body">
+                  <strong>DynamoDB + SES</strong>
+                  <p>שמירה בענן ומייל אישור ללקוח</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="tech-badges">
+              <span>Lambda</span>
+              <span>API Gateway</span>
+              <span>DynamoDB</span>
+              <span>SES</span>
+            </div>
+          </div>
+
         </div>
-        <div id="dashboardCards" class="dashboard-grid"></div>
-      </section>
-    </main>
+      </div>
+    </section>
 
-    <footer class="site-footer">
-      <span>CarsExpress Cloud</span>
-      <span>Demo project for AWS Cloud Systems course</span>
-    </footer>
-  </div>
+  </main>
 
-  <script src="./config.js"></script>
-  <script src="./app.js"></script>
+  <!-- ── Footer ── -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <strong>CarsExpress Cloud</strong>
+        <span>פרויקט גמר — קורס ניהול מערכות ענן AWS</span>
+      </div>
+      <div class="footer-stack">
+        <span>Lambda</span>
+        <span>API Gateway</span>
+        <span>DynamoDB</span>
+        <span>S3</span>
+        <span>SES</span>
+        <span>CloudWatch</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./config.js?v=4"></script>
+  <script src="./app.js?v=6"></script>
 </body>
 </html>

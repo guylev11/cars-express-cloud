@@ -8,14 +8,18 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 REQUIRED = [
     "frontend/index.html",
+    "frontend/dashboard.html",
     "frontend/styles.css",
     "frontend/app.js",
+    "frontend/dashboard.js",
     "frontend/config.js",
     "frontend/demo-data/vehicles.json",
 ]
 REQUIRED_TEXT = {
-    "frontend/index.html": ["CarsExpress Cloud", "rentalForm", "vehiclesGrid", "dashboardCards"],
-    "frontend/app.js": ["CARS_EXPRESS_API_BASE_URL", "/vehicles", "/rentals", "/dashboard"],
+    "frontend/index.html": ["CarsExpress Cloud", "rentalForm", "vehiclesGrid"],
+    "frontend/dashboard.html": ["dashboardCards"],
+    "frontend/app.js": ["CARS_EXPRESS_API_BASE_URL", "/vehicles", "/rentals"],
+    "frontend/dashboard.js": ["CARS_EXPRESS_API_BASE_URL", "/dashboard"],
 }
 
 
@@ -38,11 +42,12 @@ def main() -> int:
     except Exception as exc:
         errors.append(f"Frontend demo JSON invalid: {exc}")
 
-    node_check = subprocess.run(["node", "--check", "frontend/app.js"], cwd=ROOT, capture_output=True, text=True)
-    print(node_check.stdout)
-    print(node_check.stderr)
-    if node_check.returncode != 0:
-        errors.append("frontend/app.js failed node syntax check")
+    for js_file in ("frontend/app.js", "frontend/dashboard.js"):
+        node_check = subprocess.run(["node", "--check", js_file], cwd=ROOT, capture_output=True, text=True)
+        print(node_check.stdout)
+        print(node_check.stderr)
+        if node_check.returncode != 0:
+            errors.append(f"{js_file} failed node syntax check")
 
     if errors:
         print("FRONTEND VALIDATION FAILED")
