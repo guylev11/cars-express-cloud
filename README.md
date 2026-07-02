@@ -84,14 +84,14 @@ python validation/validate_frontend.py
 
 ## צילומי מסך נדרשים להגשה
 
-יש לצרף Screenshots של (תיקייה: `screenshots/`):
-- [ ] DynamoDB – טבלאות Vehicles + Rentals
-- [ ] Lambda – רשימת Functions + Configuration של כל אחת
-- [ ] API Gateway – Stages + Routes
-- [ ] IAM – Role + Attached Policies
-- [ ] S3 – Bucket + Static Website Configuration
-- [ ] **SES – Verified Identities**
-- [ ] **CloudWatch – Dashboard CarsExpress**
+Screenshots נשמרו בתיקייה `screenshots/`:
+- [x] DynamoDB – טבלאות Vehicles + Rentals ([01-dynamodb-tables-list.png](screenshots/01-dynamodb-tables-list.png))
+- [x] Lambda – רשימת Functions + Configuration של כל אחת ([02](screenshots/02-lambda-functions-list.png)–[06](screenshots/06-lambda-getDashboardStats-config.png))
+- [x] API Gateway – Stages + Routes ([07-apigateway-routes.png](screenshots/07-apigateway-routes.png), [08-apigateway-stages.png](screenshots/08-apigateway-stages.png))
+- [x] IAM – Role + Attached Policies ([09-iam-role-permissions.png](screenshots/09-iam-role-permissions.png), [10-iam-inline-policy-json.png](screenshots/10-iam-inline-policy-json.png))
+- [x] S3 – Bucket + Static Website Configuration ([11-s3-bucket-objects.png](screenshots/11-s3-bucket-objects.png), [12-s3-static-website-hosting.png](screenshots/12-s3-static-website-hosting.png))
+- [x] **SES – Verified Identities** ([13-ses-verified-identities.png](screenshots/13-ses-verified-identities.png))
+- [x] **CloudWatch – Dashboard CarsExpress** ([14](screenshots/14-cloudwatch-dashboard-top.png), [15](screenshots/15-cloudwatch-dashboard-bottom.png))
 
 ## הפעלת שירותי הבחירה ב-AWS
 
